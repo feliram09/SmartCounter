@@ -1,0 +1,112 @@
+Project Objective
+
+Create a smart counting system where:
+
+Arduino continuously measures the distance using an ultrasonic sensor.
+It detects when a person or object passes in front of the sensor.
+It updates the counter based on the programmed logic.
+It sends the data to the computer through the USB serial connection.
+Java receives the information in real time.
+The application displays the current counter on a graphical interface.
+The system stores a history of the detected events.
+Visual indicators (LEDs) show the current system status.
+Materials
+Hardware
+Arduino Uno
+HC-SR04 Ultrasonic Sensor
+LEDs (Green, Yellow, and Red)
+220 Resistors
+Breadboard
+Jumper Wires
+USB Cable
+Software
+Arduino IDE
+Java (JDK 17 or later)
+NetBeans or IntelliJ IDEA
+jSerialComm Library
+Git (optional)
+System Operation
+The HC-SR04 continuously measures the distance.
+When an object is detected within the configured range, Arduino recognizes the event.
+Arduino updates the counter according to the programmed logic.
+The updated value is sent through the serial port.
+Java receives the data instantly.
+The graphical user interface updates the displayed counter.
+The application stores the event in a history log.
+The LEDs indicate the current status of the system.
+System Diagram
+                USB Serial
+
+ Arduino -----------------------> Java
+
+ HC-SR04                    OOP Application
+   │                               │
+   │                        Reads Serial Data
+   │                               │
+ Detects Movement                  │
+   │                               │
+ Updates Counter                   │
+   │                               │
+ Sends Data -----------------------┤
+                                   │
+                           Updates Interface
+                                   │
+                            Stores History
+                                   │
+                          Displays Counter
+                                   │
+                      Controls LED Indicators
+System Flow
+Person Approaches
+        │
+        ▼
+HC-SR04 Detects Movement
+        │
+        ▼
+Arduino Processes Distance
+        │
+        ▼
+Movement Detected?
+        │
+       Yes
+        │
+        ▼
+Update Counter
+        │
+        ▼
+Turn On Status LED
+        │
+        ▼
+Send Data via Serial
+        │
+        ▼
+Java Receives Data
+        │
+        ▼
+Update Graphical Interface
+        │
+        ▼
+Store Event in History
+System Architecture
+                 ┌────────────────────────┐
+                 │     HC-SR04 Sensor     │
+                 └─────────────┬──────────┘
+                               │
+                               ▼
+                 ┌────────────────────────┐
+                 │      Arduino Uno       │
+                 │                        │
+                 │ Processes Distance     │
+                 │ Controls LEDs          │
+                 │ Sends Serial Data      │
+                 └─────────────┬──────────┘
+                               │ USB
+                               ▼
+                 ┌────────────────────────┐
+                 │    Java Application    │
+                 │                        │
+                 │ Serial Communication   │
+                 │ Counter Logic          │
+                 │ Event History          │
+                 │ Graphical Interface    │
+                 └────────────────────────┘
